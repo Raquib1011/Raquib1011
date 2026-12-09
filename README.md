@@ -23,7 +23,7 @@ I'm **Mohammad Raquib Al Hasan**, a Computer Science & Engineering graduate from
 I like building things end to end — from a Rust desktop app to a React/Node platform with an ML service behind it — and then testing them properly.
 
 - 🧪 **Quality-first engineer.** I test APIs with Postman/Newman, check performance with Lighthouse, and design systems to fail gracefully.
-- 🦀 **Systems curious.** I write Rust and C for things that need to be fast, safe and offline.
+- 🦀 **Systems & security.** I write Rust and C for software that has to be fast, safe and offline — from a TLS + SPAKE2 file-sharing app to a crash-consistent journaling file system.
 - 🤖 **ML & research.** My undergraduate thesis used machine learning on mental-health data, and I do research work on survey analytics (EFA/CFA, psychometrics).
 - 🎯 **Goal:** grow as a Software / SQA Engineer, gain research experience, then pursue graduate study abroad.
 
@@ -37,7 +37,7 @@ struct Raquib {
 const ME: Raquib = Raquib {
     role: "Software Engineer & SQA enthusiast",
     focus: ["Full-stack web", "Test automation", "Rust systems", "Applied ML"],
-    currently: "Building R3-Drive-V2 — offline, encrypted LAN sharing in pure Rust",
+    currently: "Shipped R3-Drive-V2 (secure offline LAN sharing in Rust) — Android next",
 };
 ```
 
@@ -47,7 +47,7 @@ const ME: Raquib = Raquib {
 
 | | |
 |---|---|
-| 🦀 **R3-Drive-V2** | Offline LAN folder sharing in Rust (Tauri + Leptos/WASM UI) — password-protected shares, media streaming, downloads, no internet needed |
+| 🦀 **R3-Drive-V2** | ✅ Desktop app & CLI shipped — now bringing it to **Android** with Tauri 2 mobile |
 | 📄 **Research paper** | Turning our undergraduate thesis (ML on COVID-era mental-health data) into a conference paper |
 | 📊 **Survey analytics research** | Factor analysis (EFA/CFA), group comparisons and dataset releases on AI adoption among students in Bangladesh |
 | 🧪 **Test automation** | Going deeper on automated API & UI testing and CI-driven quality checks |
@@ -106,12 +106,18 @@ const ME: Raquib = Raquib {
 <tr>
 <td width="50%" valign="top">
 
-### 🦀 [R3-Drive-V2](https://github.com/Raquib1011/R3-Drive-V2)
-Offline LAN folder sharing written entirely in Rust. Share a folder with a password; anyone on the same Wi-Fi can browse, stream media or download — no internet, no cloud. Brute-force protection with timed lockouts and a portable build that leaves no trace on the system drive.
+### 🦀 [R3-Drive-V2](https://github.com/Raquib1011/R3-Drive-V2) &nbsp;⭐ *flagship*
+Secure, offline LAN folder sharing — **desktop app + CLI, written entirely in Rust**. Share a folder with a password; devices on the same Wi-Fi discover it, browse, stream media and resume downloads. No internet, no cloud, fully portable.
+
+- 🔐 HTTPS/TLS with **certificate pinning**; password login via **SPAKE2 over Argon2id** (the password never crosses the network)
+- 🛡️ Session tokens, path-traversal protection, timed lockout after failed attempts
+- 📡 LAN discovery, QR pairing, HTTP Range streaming & resumable downloads
+- 🧩 Workspace of crates: core library, CLI, Tauri 2 desktop, Leptos/WASM UI (no hand-written JS)
 
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-24C8DB?style=flat-square&logo=tauri&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri%202-24C8DB?style=flat-square&logo=tauri&logoColor=white)
 ![Leptos](https://img.shields.io/badge/Leptos%20%2B%20WASM-EF3939?style=flat-square&logo=webassembly&logoColor=white)
+![TLS](https://img.shields.io/badge/TLS%20%2B%20SPAKE2-2c5364?style=flat-square&logo=letsencrypt&logoColor=white)
 
 </td>
 <td width="50%" valign="top">
