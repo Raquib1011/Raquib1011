@@ -1,0 +1,31 @@
+name: Profile Summary Cards
+
+on:
+  schedule:
+    - cron: "17 18 * * *"   # once a day (00:17 Dhaka time)
+  workflow_dispatch:         # lets you run it manually from the Actions tab
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-summary-cards
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          # Uses a personal token if you add one as SUMMARY_GITHUB_TOKEN,
+          # otherwise falls back to the built-in token (fine for public data).
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: "main"
+          UTC_OFFSET: 6
+          EXCLUDE: ""
+          AUTO_PUSH: true
+          THEME: "tokyonight"
+          ANIMATION: "fade"
+          DURATION: ""
+          NAME: "Raquib Al Hasan"
